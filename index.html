@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abhishek | Creative Developer</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f7f6f2;
+      color: #182338;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .heading {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .gold-text {
+      color: #e45d45;
+    }
+
+    .mint-text {
+      color: #138b83;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #e45d45, #138b83);
+      color: transparent;
+    }
+
+    .section-bg {
+      background: #eeefeb;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: all 0.8s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project-card {
+      transition: all 0.4s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(96,165,250,0.12);
+    }
+
+    .profile-image {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .social-menu {
+      display: none;
+    }
+
+    .social-menu.active {
+      display: block;
+      animation: fadeDown 0.3s ease;
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal {
+      display: none;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .tab-btn.active {
+      background: #e45d45;
+      color: white;
+      border-color: #e45d45;
+    }
+
+    .filter-btn.active {
+      background: #e45d45;
+      color: white;
+      border-color: #e45d45;
+    }
+
+    .faq-answer {
+      display: none;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    .skill-fill {
+      width: 0;
+      transition: width 1.5s ease;
+    }
+
+    .counter-card {
+      transition: all 0.4s ease;
+    }
+
+    .counter-card:hover {
+      transform: translateY(-8px);
+      background: #ffffff;
+    }
+
+    #backToTop {
+      display: none;
+    }
+
+
+    /* ABHISHEK PORTFOLIO — refined ivory, coral & teal theme */
+    body {
+      background: #f7f6f2;
+      color: #182338;
+      background-image: radial-gradient(circle at 12% 8%, rgba(228,93,69,.07), transparent 27%),
+                        radial-gradient(circle at 88% 28%, rgba(19,139,131,.07), transparent 25%);
+    }
+    header { background-color: rgba(247,246,242,.92) !important; border-color: #e5e4dd !important; }
+    .section-bg { background: #eeefeb; }
+    .gold-text { color: #e45d45; }
+    .mint-text { color: #138b83; }
+    .gradient-text { background: linear-gradient(100deg, #e45d45 5%, #138b83 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .project-card, .counter-card, #contactForm, .faq-item { border-color: #e4e5df; }
+    .project-card { background: rgba(255,255,255,.92); box-shadow: 0 12px 35px rgba(24,35,56,.06); }
+    .project-card:hover { box-shadow: 0 22px 48px rgba(24,35,56,.12); }
+    .counter-card { background: #fff; box-shadow: 0 10px 28px rgba(24,35,56,.05); }
+    .counter-card:hover { background: #f1f7f4; }
+    #contactForm { background: #fff; box-shadow: 0 22px 55px rgba(24,35,56,.08); }
+    input, textarea { color: #182338; }
+    input::placeholder, textarea::placeholder { color: #9299a3; }
+    #backToTop {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      line-height: 1;
+      border: 1px solid rgba(255,255,255,.35);
+      background: linear-gradient(135deg, #e45d45, #d94c38);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(228,93,69,.28);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    #backToTop:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(228,93,69,.35); }
+    #backToTop { width: 3.25rem; height: 3.25rem; display: none; align-items: center; justify-content: center; padding: 0; line-height: 1; }
+    #backToTop i { display: block; line-height: 1; margin: 0; transform: none; }
+    @media (max-width: 640px) { #backToTop { right: 1rem; bottom: 1rem; } }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="sticky top-0 z-50 bg-[#f7f6f2]/95 backdrop-blur border-b border-slate-200">
+
+  <nav class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+
+    <a href="#home" class="heading text-2xl font-bold">
+      Abhishek<span class="gold-text">.</span>
+    </a>
+
+    <div class="hidden md:flex gap-8 text-sm font-semibold text-slate-700">
+      <a href="#home" class="hover:text-[#e45d45]">Home</a>
+      <a href="#about" class="hover:text-[#e45d45]">About</a>
+      <a href="#skills" class="hover:text-[#e45d45]">Skills</a>
+      <a href="#projects" class="hover:text-[#e45d45]">Projects</a>
+      <a href="#contact" class="hover:text-[#e45d45]">Contact</a>
+    </div>
+
+    <div class="relative">
+
+      <button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="w-11 h-11 rounded-xl bg-[#e45d45]/10 text-[#e45d45] border border-[#e45d45]/25 hover:bg-[#e45d45] hover:text-white transition">
+        <i id="menuIcon" class="fa-solid fa-bars"></i>
+      </button>
+
+      <div id="socialMenu" aria-hidden="true"
+        class="social-menu absolute right-0 top-14 w-56 bg-[#ffffff] border border-slate-200 rounded-xl p-3 shadow-xl">
+        <div class="flex items-center justify-between px-3 pb-2 mb-1 border-b border-slate-100">
+          <span class="font-bold text-sm">Quick links</span>
+          <button id="closeMenuBtn" type="button" aria-label="Close menu" class="text-slate-500 hover:text-[#e45d45] p-1">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <a href="https://www.linkedin.com/in/abhishek-pareek-1b830a431/" target="_blank"
+          class="flex gap-3 p-3 hover:bg-[#e45d45]/10 rounded-lg">
+          <i class="fa-brands fa-linkedin text-[#e45d45]"></i> LinkedIn
+        </a>
+
+        <a href="https://github.com/abhishekpareek39" target="_blank"
+          class="flex gap-3 p-3 hover:bg-[#e45d45]/10 rounded-lg">
+          <i class="fa-brands fa-github"></i> GitHub
+        </a>
+
+        <a href="https://www.youtube.com/" target="_blank"
+          class="flex gap-3 p-3 hover:bg-[#e45d45]/10 rounded-lg">
+          <i class="fa-brands fa-youtube text-red-400"></i> YouTube
+        </a>
+
+      </div>
+    </div>
+
+  </nav>
+</header>
+
+
+<!-- HERO -->
+
+<section id="home" class="max-w-7xl mx-auto px-6 py-24">
+
+  <div class="grid md:grid-cols-2 gap-16 items-center">
+
+    <div class="reveal">
+
+      <div class="inline-flex items-center gap-2 bg-[#e45d45]/10 border border-[#e45d45]/25 text-[#e45d45] px-4 py-2 rounded-full text-sm">
+        <span class="w-2 h-2 bg-green-400 rounded-full"></span>
+        Available for opportunities
+      </div>
+
+      <h1 class="heading text-5xl md:text-7xl font-bold leading-tight mt-7">
+        Building
+        <span class="gradient-text">Digital</span>
+        <br>
+        Experiences.
+      </h1>
+
+      <h2 class="text-2xl text-slate-700 mt-6">
+        I'm Abhishek
+      </h2>
+
+      <p class="text-slate-600 leading-8 mt-5 max-w-lg">
+        A passionate frontend developer who loves transforming ideas
+        into interactive websites. I enjoy experimenting with design,
+        code and modern web technologies.
+      </p>
+
+      <div class="flex flex-wrap gap-4 mt-9">
+
+        <a href="#projects"
+          class="bg-[#e45d45] hover:bg-[#c94a35] px-7 py-3 rounded-lg font-semibold transition">
+          View My Work
+          <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i>
+        </a>
+
+        <a href="#contact"
+          class="border border-slate-300 hover:border-emerald-400 px-7 py-3 rounded-lg font-semibold transition">
+          Let's Talk
+        </a>
+
+      </div>
+
+      <div class="mt-9 text-slate-600 text-sm">
+        <i class="fa-regular fa-clock gold-text mr-2"></i>
+        <span id="liveClock">00:00:00</span>
+        <span class="ml-2">| Local Time</span>
+      </div>
+
+    </div>
+
+    <div class="reveal flex justify-center">
+
+      <div class="relative">
+
+        <div class="absolute inset-0 bg-[#e45d45] blur-[100px] opacity-20"></div>
+
+        <img src="images/WhatsApp Image 2026-12-26 at 1.34.14 PM.jpeg"
+          alt="Abhishek"
+          class="profile-image relative w-72 h-72 md:w-96 md:h-96 object-cover rounded-3xl border-2 border-amber-400/40 shadow-2xl">
+
+        <div class="absolute -bottom-5 -left-5 bg-[#ffffff] border border-[#e45d45]/30 p-5 rounded-xl shadow-xl">
+          <p class="text-[#e45d45] text-sm">Focused On</p>
+          <p class="font-bold mt-1">Frontend Development</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about" class="section-bg py-24">
+
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="grid md:grid-cols-2 gap-14 items-center">
+
+      <div class="reveal">
+        <p class="gold-text font-bold tracking-widest text-sm">01 / ABOUT ME</p>
+
+        <h2 class="heading text-4xl md:text-5xl font-bold mt-4">
+          More Than Just
+          <span class="mint-text">Code.</span>
+        </h2>
+      </div>
+
+      <div class="reveal">
+        <p class="text-slate-600 leading-8">
+          I am a passionate computer science student who enjoys
+          creating modern digital experiences. I believe good design
+          and clean code should work together.
+        </p>
+
+        <p class="text-slate-600 leading-8 mt-5">
+          Outside coding, I enjoy learning new skills, exploring
+          creative ideas and working on projects that challenge me.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- SKILLS -->
+
+<section id="skills" class="max-w-6xl mx-auto px-6 py-24">
+
+  <div class="mb-14 reveal">
+    <p class="gold-text font-bold tracking-widest text-sm">02 / EXPERTISE</p>
+    <h2 class="heading text-4xl md:text-5xl font-bold mt-4">My Skill Set</h2>
+    <p class="text-slate-600 mt-4">Technologies I use to bring ideas to life.</p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-10">
+
+    <div class="reveal">
+      <div class="flex justify-between mb-3">
+        <span class="font-semibold">HTML & CSS</span>
+        <span class="text-[#e45d45]">90%</span>
+      </div>
+      <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+        <div class="skill-fill h-full bg-[#e45d45] rounded-full" data-width="90%"></div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="flex justify-between mb-3">
+        <span class="font-semibold">JavaScript</span>
+        <span class="text-[#e45d45]">80%</span>
+      </div>
+      <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+        <div class="skill-fill h-full bg-[#138b83] rounded-full" data-width="80%"></div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="flex justify-between mb-3">
+        <span class="font-semibold">React</span>
+        <span class="text-[#e45d45]">70%</span>
+      </div>
+      <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+        <div class="skill-fill h-full bg-[#e45d45] rounded-full" data-width="70%"></div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="flex justify-between mb-3">
+        <span class="font-semibold">Tailwind CSS</span>
+        <span class="text-[#e45d45]">85%</span>
+      </div>
+      <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+        <div class="skill-fill h-full bg-[#138b83] rounded-full" data-width="85%"></div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- JOURNEY -->
+
+<section class="section-bg py-24">
+
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="text-center mb-12 reveal">
+      <p class="gold-text font-bold tracking-widest text-sm">03 / MY JOURNEY</p>
+      <h2 class="heading text-4xl font-bold mt-4">Experience & Education</h2>
+    </div>
+
+    <div class="flex justify-center gap-3 flex-wrap mb-10 reveal">
+
+      <button data-tab="education"
+        class="tab-btn active border border-slate-300 px-6 py-3 rounded-lg">
+        Education
+      </button>
+
+      <button data-tab="experience"
+        class="tab-btn border border-slate-300 px-6 py-3 rounded-lg">
+        Experience
+      </button>
+
+      <button data-tab="certifications"
+        class="tab-btn border border-slate-300 px-6 py-3 rounded-lg">
+        Certifications
+      </button>
+
+    </div>
+
+    <div id="journeyContent"
+      class="max-w-2xl mx-auto bg-[#f7f6f2] border border-slate-200 p-8 rounded-2xl reveal">
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects" class="max-w-7xl mx-auto px-6 py-24">
+
+  <div class="mb-12 reveal">
+    <p class="gold-text font-bold tracking-widest text-sm">04 / SELECTED WORK</p>
+    <h2 class="heading text-4xl md:text-5xl font-bold mt-4">
+      Projects That Speak.
+    </h2>
+    <p class="text-slate-600 mt-4">A collection of ideas turned into reality.</p>
+  </div>
+
+  <div class="flex gap-3 flex-wrap mb-10 reveal">
+
+    <button class="filter-btn active border border-slate-300 px-5 py-2 rounded-lg"
+      data-filter="all">All Projects</button>
+
+    <button class="filter-btn border border-slate-300 px-5 py-2 rounded-lg"
+      data-filter="html">HTML</button>
+
+    <button class="filter-btn border border-slate-300 px-5 py-2 rounded-lg"
+      data-filter="javascript">JavaScript</button>
+
+    <button class="filter-btn border border-slate-300 px-5 py-2 rounded-lg"
+      data-filter="react">React</button>
+
+  </div>
+
+  <div id="projectContainer"
+    class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+  </div>
+
+  <div class="flex justify-center items-center gap-6 mt-12">
+
+    <button id="prevProject"
+      class="w-12 h-12 border border-slate-300 rounded-xl hover:bg-[#e45d45] transition">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <span id="pageNumber" class="text-slate-700">1</span>
+
+    <button id="nextProject"
+      class="w-12 h-12 border border-slate-300 rounded-xl hover:bg-[#e45d45] transition">
+      <i class="fa-solid fa-arrow-right"></i>
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- PROJECT MODAL -->
+
+<div id="projectModal"
+  class="modal fixed inset-0 bg-black/80 z-[100] items-center justify-center p-5">
+
+  <div class="bg-[#ffffff] border border-slate-200 rounded-2xl max-w-xl w-full p-7 relative">
+
+    <button id="closeProjectModal"
+      class="absolute top-4 right-5 text-xl text-slate-600">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <img id="modalImage" src="" alt="Project preview"
+      class="w-full h-52 object-cover rounded-xl">
+
+    <h3 id="modalTitle" class="heading text-2xl font-bold mt-5"></h3>
+
+    <p id="modalDescription" class="text-slate-600 mt-3"></p>
+
+    <div id="modalTech" class="flex flex-wrap gap-2 mt-5"></div>
+
+    <div class="flex gap-4 mt-7">
+
+      <a id="modalLive" href="#" target="_blank"
+        class="bg-[#e45d45] px-5 py-3 rounded-lg">
+        Live Demo
+      </a>
+
+      <a id="modalGithub" href="#" target="_blank"
+        class="border border-gray-500 px-5 py-3 rounded-lg">
+        GitHub
+      </a>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ACHIEVEMENTS -->
+
+<section class="bg-[#e9efeb] py-24">
+
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="text-center mb-14 reveal">
+      <p class="mint-text font-bold tracking-widest text-sm">05 / MY PROGRESS</p>
+      <h2 class="heading text-4xl md:text-5xl font-bold mt-4">
+        Turning Goals Into Reality.
+      </h2>
+      <p class="text-slate-600 mt-4">Every small step counts.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+
+      <div class="counter-card reveal bg-[#ffffff] rounded-2xl p-7 text-center">
+        <i class="fa-solid fa-laptop-code text-3xl gold-text"></i>
+        <h3 class="counter text-4xl font-bold mt-5" data-target="12">0</h3>
+        <p class="text-slate-600 mt-2">Projects</p>
+      </div>
+
+      <div class="counter-card reveal bg-[#ffffff] rounded-2xl p-7 text-center">
+        <i class="fa-solid fa-code text-3xl mint-text"></i>
+        <h3 class="counter text-4xl font-bold mt-5" data-target="8">0</h3>
+        <p class="text-slate-600 mt-2">Technologies</p>
+      </div>
+
+      <div class="counter-card reveal bg-[#ffffff] rounded-2xl p-7 text-center">
+        <i class="fa-solid fa-certificate text-3xl gold-text"></i>
+        <h3 class="counter text-4xl font-bold mt-5" data-target="4">0</h3>
+        <p class="text-slate-600 mt-2">Certificates</p>
+      </div>
+
+      <div class="counter-card reveal bg-[#ffffff] rounded-2xl p-7 text-center">
+        <i class="fa-solid fa-lightbulb text-3xl mint-text"></i>
+        <h3 class="counter text-4xl font-bold mt-5" data-target="100">0</h3>
+        <p class="text-slate-600 mt-2">Learning Spirit</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- TESTIMONIALS -->
+
+<section class="py-24 section-bg">
+
+  <div class="max-w-5xl mx-auto px-6">
+
+    <div class="text-center mb-12 reveal">
+      <p class="gold-text font-bold tracking-widest text-sm">06 / TESTIMONIALS</p>
+      <h2 class="heading text-4xl font-bold mt-4">Words That Motivate.</h2>
+    </div>
+
+    <div class="bg-[#f7f6f2] border border-slate-200 rounded-2xl p-10 text-center reveal">
+
+      <i class="fa-solid fa-quote-left text-4xl mint-text"></i>
+
+      <p id="testimonialText"
+        class="text-slate-700 text-lg leading-8 mt-7">
+        Abhishek is a dedicated learner who brings creativity and attention
+        to detail to every project.
+      </p>
+
+      <h3 id="testimonialName" class="font-bold text-xl mt-7">
+        Jordan Lee
+      </h3>
+
+      <p id="testimonialRole" class="text-slate-500 mt-1">
+        Project Mentor
+      </p>
+
+      <div class="flex justify-center gap-6 mt-8">
+
+        <button id="prevReview"
+          class="text-[#e45d45] hover:text-[#138b83]">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <button id="nextReview"
+          class="text-[#e45d45] hover:text-[#138b83]">
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FAQ -->
+
+<section class="max-w-4xl mx-auto px-6 py-24">
+
+  <div class="text-center mb-12 reveal">
+    <p class="gold-text font-bold tracking-widest text-sm">07 / FAQ</p>
+    <h2 class="heading text-4xl font-bold mt-4">Frequently Asked Questions</h2>
+  </div>
+
+  <div class="space-y-4">
+
+    <div class="faq-item border border-slate-200 bg-[#ffffff] rounded-xl p-6 reveal">
+      <button class="faq-question w-full flex justify-between text-left font-semibold">
+        What do you specialize in?
+        <i class="fa-solid fa-plus gold-text"></i>
+      </button>
+      <p class="faq-answer text-slate-600 mt-4 leading-7">
+        I specialize in frontend development, modern website design
+        and interactive web experiences.
+      </p>
+    </div>
+
+    <div class="faq-item border border-slate-200 bg-[#ffffff] rounded-xl p-6 reveal">
+      <button class="faq-question w-full flex justify-between text-left font-semibold">
+        Are you open to new opportunities?
+        <i class="fa-solid fa-plus gold-text"></i>
+      </button>
+      <p class="faq-answer text-slate-600 mt-4 leading-7">
+        Yes, I am open to internships, collaborations and learning opportunities.
+      </p>
+    </div>
+
+    <div class="faq-item border border-slate-200 bg-[#ffffff] rounded-xl p-6 reveal">
+      <button class="faq-question w-full flex justify-between text-left font-semibold">
+        Where can I see your work?
+        <i class="fa-solid fa-plus gold-text"></i>
+      </button>
+      <p class="faq-answer text-slate-600 mt-4 leading-7">
+        You can explore my projects above and visit my GitHub profile.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact" class="section-bg py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <p class="mint-text font-bold tracking-widest text-sm">08 / GET IN TOUCH</p>
+      <h2 class="heading text-4xl md:text-5xl font-bold mt-4">
+        Let's Start a
+        <span class="gradient-text">Conversation.</span>
+      </h2>
+      <p class="text-slate-600 mt-4 max-w-2xl mx-auto">
+        Have a project, an idea, or an opportunity in mind? I would love to hear from you.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-10 items-stretch">
+      <!-- LEFT SIDE: INTRO + CONTACT DETAILS -->
+      <div class="reveal flex flex-col justify-center">
+        <p class="gold-text font-bold tracking-widest text-sm">LET'S CONNECT</p>
+        <h3 class="heading text-3xl md:text-4xl font-bold mt-4 leading-tight">
+          Turning your ideas into
+          <span class="gradient-text">something meaningful.</span>
+        </h3>
+        <p class="text-slate-600 leading-8 mt-5 max-w-lg">
+          I enjoy meeting new people, sharing ideas, and building creative digital experiences.
+          If you have a question or want to work together, send me a message.
+        </p>
+
+        <div class="mt-9 space-y-5">
+          <a href="mailto:abhishekpareek361@gmail.com"
+             class="flex items-center gap-4 group">
+            <span class="w-12 h-12 rounded-xl bg-[#e45d45]/15 border border-[#e45d45]/25 flex items-center justify-center gold-text text-xl">
+              <i class="fa-regular fa-envelope"></i>
+            </span>
+            <span>
+              <span class="block text-slate-500 text-sm">Email me</span>
+              <span class="font-semibold group-hover:text-[#e45d45] transition">abhishekpareek361@gmail.com</span>
+            </span>
+          </a>
+
+          <div class="flex items-center gap-4">
+            <span class="w-12 h-12 rounded-xl bg-[#138b83]/10 border border-[#138b83]/20 flex items-center justify-center mint-text text-xl">
+              <i class="fa-solid fa-location-dot"></i>
+            </span>
+            <span>
+              <span class="block text-slate-500 text-sm">Location</span>
+              <span class="font-semibold">Jaipur, India</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-10">
+          <p class="text-slate-500 text-sm mb-4">FOLLOW ME</p>
+          <div class="flex gap-3">
+            <a href="YOUR_LINKEDIN_URL" target="_blank" rel="noopener"
+               class="w-11 h-11 rounded-xl border border-slate-200 flex items-center justify-center hover:bg-[#e45d45] transition">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="YOUR_GITHUB_URL" target="_blank" rel="noopener"
+               class="w-11 h-11 rounded-xl border border-slate-200 flex items-center justify-center hover:bg-[#e45d45] transition">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="YOUR_INSTAGRAM_URL" target="_blank" rel="noopener"
+               class="w-11 h-11 rounded-xl border border-slate-200 flex items-center justify-center hover:bg-[#138b83] transition">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: CONTACT FORM -->
+      <form id="contactForm"
+        class="w-full bg-[#f7f6f2] border border-[#e45d45]/20 p-7 md:p-9 rounded-2xl shadow-2xl reveal">
+        <p class="gold-text font-bold tracking-widest text-sm mb-2">SEND A MESSAGE</p>
+        <h3 class="heading text-2xl font-bold mb-7">Tell me about your idea</h3>
+
+        <div class="mb-5">
+          <label class="block mb-2 font-semibold" for="name">Full Name</label>
+          <input id="name" type="text" placeholder="Enter your name"
+            class="w-full bg-[#ffffff] border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-[#e45d45]">
+          <p id="nameError" class="text-red-400 text-sm mt-1"></p>
+        </div>
+
+        <div class="mb-5">
+          <label class="block mb-2 font-semibold" for="email">Email Address</label>
+          <input id="email" type="email" placeholder="Enter your email"
+            class="w-full bg-[#ffffff] border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-[#e45d45]">
+          <p id="emailError" class="text-red-400 text-sm mt-1"></p>
+        </div>
+
+        <div class="mb-5">
+          <label class="block mb-2 font-semibold" for="message">Your Message</label>
+          <textarea id="message" rows="5" placeholder="Write your message (at least 10 words)..."
+            class="w-full bg-[#ffffff] border border-slate-300 rounded-lg px-4 py-3 outline-none focus:border-[#e45d45]"></textarea>
+          <p id="messageError" class="text-red-400 text-sm mt-1"></p>
+        </div>
+
+        <button type="submit"
+          class="w-full bg-[#e45d45] hover:bg-[#c94a35] py-3 rounded-lg font-semibold transition">
+          Send Message <i class="fa-solid fa-paper-plane ml-2"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+<!-- SUCCESS MODAL -->
+
+<div id="successModal"
+  class="modal fixed inset-0 bg-black/80 z-[110] items-center justify-center p-5">
+
+  <div class="bg-[#ffffff] border border-slate-200 p-10 rounded-2xl text-center max-w-sm w-full">
+
+    <i class="fa-solid fa-circle-check text-green-400 text-5xl"></i>
+
+    <h3 class="heading text-2xl font-bold mt-5">Message Submitted!</h3>
+
+    <p class="text-slate-600 mt-3">Your form passed validation successfully.</p>
+
+    <button id="closeSuccess"
+      class="bg-[#e45d45] px-7 py-3 rounded-lg mt-7">
+      Close
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer class="relative overflow-hidden bg-[#182338] text-white pt-16 pb-8">
+  <div class="absolute -top-24 -right-20 w-72 h-72 rounded-full bg-[#138b83]/20 blur-3xl"></div>
+  <div class="absolute -bottom-28 -left-20 w-72 h-72 rounded-full bg-[#e45d45]/20 blur-3xl"></div>
+  <div class="relative max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+      <div>
+        <a href="#home" class="heading text-3xl font-bold">Abhishek<span class="text-[#e45d45]">.</span></a>
+        <p class="text-slate-300 leading-7 mt-4 max-w-sm">Frontend developer passionate about creating clean, useful and engaging digital experiences.</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-lg">Explore</h3>
+        <div class="grid grid-cols-2 gap-3 mt-4 text-slate-300 text-sm">
+          <a href="#home" class="hover:text-[#e45d45]">Home</a>
+          <a href="#about" class="hover:text-[#e45d45]">About</a>
+          <a href="#skills" class="hover:text-[#e45d45]">Skills</a>
+          <a href="#projects" class="hover:text-[#e45d45]">Projects</a>
+          <a href="#contact" class="hover:text-[#e45d45]">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-bold text-lg">Let's connect</h3>
+        <a href="mailto:abhishekpareek361@gmail.com" class="block text-slate-300 hover:text-white mt-4 text-sm">abhishekpareek361@gmail.com</a>
+        <p class="text-slate-400 text-sm mt-2"><i class="fa-solid fa-location-dot text-[#138b83] mr-2"></i>Jaipur, India</p>
+        <div class="flex gap-3 mt-5">
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-[#e45d45] flex items-center justify-center transition"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-[#e45d45] flex items-center justify-center transition"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-[#138b83] flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-7 text-slate-400 text-sm">
+      <p>© 2026 Abhishek. All rights reserved.</p>
+      <a href="#home" class="hover:text-white transition">Back to top <i class="fa-solid fa-arrow-up ml-1"></i></a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- WHATSAPP -->
+
+<a href="https://wa.me/91XXXXXXXXXX" target="_blank"
+  class="fixed bottom-6 left-6 w-12 h-12 bg-[#138b83] rounded-full flex items-center justify-center text-white text-2xl shadow-xl z-40">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+
+<!-- BACK TO TOP -->
+
+<button id="backToTop" aria-label="Back to top" title="Back to top"
+  class="fixed bottom-6 right-6 w-12 h-12 rounded-xl shadow-xl z-40 flex items-center justify-center text-white text-2xl">
+  <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+</button>
+
+<script src="script.js"></script>
+
+
+</body>
+</html>
+
